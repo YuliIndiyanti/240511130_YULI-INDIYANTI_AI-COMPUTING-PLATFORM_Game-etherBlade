@@ -12,7 +12,7 @@ import { spawnCoins, drawCoins } from './coins.js?v=1';
 import { spawnEnemies, drawEnemy } from './enemies.js?v=1';
 import { createProjectile, drawProjectiles } from './projectiles.js?v=1';
 import { spawnPotion, drawPotion } from './potion.js?v=1';
-import { drawScrollingBackground, drawStyledPlatform, drawLadder } from './terrain.js?v=1';
+import { drawScrollingBackground, drawStyledPlatform, drawLadder } from './terrain.js?v=2';
 import { drawExitPortal } from './portal.js?v=1';
 import {
   createAmbientParticles,
@@ -22,7 +22,7 @@ import {
   drawImpacts,
   drawParticles,
   drawFloatingTexts
-} from './effects.js?v=1';
+} from './effects.js?v=2';
 import { STYLES, SPELLS, SPELL_ORDER } from './styles.js?v=12';
 import { chooseStyle } from './heroSelect.js?v=12';
 import levels from '../levels/index.js?v=11';
@@ -83,7 +83,25 @@ const footerEditionEl = document.getElementById('footer-edition');
 const HIGH_SCORE_KEY = 'shadowArenaHighScore';
 const VIEW_W = 1920;
 const VIEW_H = 1080;
+let viewW = VIEW_W;
 const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
+function syncCanvasAspect() {
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const ratio = rect.width / rect.height;
+  let nextW = Math.min(2880, Math.max(1280, Math.round(VIEW_H * ratio)));
+  if (Math.abs(nextW - VIEW_W) <= 10) nextW = VIEW_W;
+  if (canvas.width !== nextW || canvas.height !== VIEW_H) {
+    viewW = nextW;
+    canvas.width = nextW;
+    canvas.height = VIEW_H;
+  }
+}
+
+window.addEventListener('resize', syncCanvasAspect);
+window.addEventListener('orientationchange', () => setTimeout(syncCanvasAspect, 140));
+document.addEventListener('fullscreenchange', () => setTimeout(syncCanvasAspect, 80));
 
 // Populate Top Bar Arena Switcher dynamically — all 5 realms visible, sequential unlock from Level 1
 let selectedArenaIdx = 0;
@@ -285,7 +303,8 @@ headerHeroesBtn?.addEventListener('click', () => {
 fullscreenBtn?.addEventListener('click', () => {
   audio.playUIClick();
   if (!document.fullscreenElement) {
-    gameContainerEl.requestFullscreen?.().catch(() => {});
+    const fsTarget = window.innerWidth <= 900 ? document.documentElement : gameContainerEl;
+    fsTarget.requestFullscreen?.().catch(() => {});
   } else {
     document.exitFullscreen?.().catch(() => {});
   }
@@ -374,8 +393,9 @@ function saveHighScore(val) {
 function spawnLevel(idx, keepCarry = false) {
   levelIndex = idx;
   level = levels[levelIndex];
-  canvas.width = VIEW_W;
+  canvas.width = viewW;
   canvas.height = VIEW_H;
+  syncCanvasAspect();
   cameraX = 0;
   cameraLookAhead = 95;
   const theme = level.theme || 'forest';
@@ -858,14 +878,14 @@ function update(dt) {
 }
 
 function updateCamera(dt) {
-  const maxCamX = Math.max(0, level.width - VIEW_W);
+  const maxCamX = Math.max(0, level.width - viewW);
   if (maxCamX <= 0) {
     cameraX = 0;
     return;
   }
   const targetLook = player.face * 95;
   cameraLookAhead += (targetLook - cameraLookAhead) * Math.min(1, 3.2 * dt);
-  const desiredCamX = Math.max(0, Math.min(maxCamX, player.x - VIEW_W * 0.42 + cameraLookAhead));
+  const desiredCamX = Math.max(0, Math.min(maxCamX, player.x - viewW * 0.42 + cameraLookAhead));
   cameraX += (desiredCamX - cameraX) * Math.min(1, 7.0 * dt);
 
   const boss = enemies.find((e) => e.isBoss && e.alive);

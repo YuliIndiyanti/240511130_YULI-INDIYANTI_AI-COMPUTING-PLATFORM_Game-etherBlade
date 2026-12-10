@@ -44,10 +44,11 @@ export function drawAmbientParticles(ctx, ambientParticles, level, cameraX, elap
     sky: ['#fde047', '#f472b6']
   };
   const pal = colors[level.theme] || colors.forest;
+  const viewW = ctx.canvas?.width || VIEW_W;
   ctx.save();
   for (const ap of ambientParticles) {
     const drawX = ap.x + cameraX * (1 - (ap.depth ?? 1));
-    if (drawX < cameraX - 24 || drawX > cameraX + VIEW_W + 24) continue;
+    if (drawX < cameraX - 24 || drawX > cameraX + viewW + 24) continue;
     const pulse = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(elapsed * 2.5 + ap.phase));
     ctx.globalAlpha = pulse;
     ctx.fillStyle = ap.alt ? pal[0] : pal[1];

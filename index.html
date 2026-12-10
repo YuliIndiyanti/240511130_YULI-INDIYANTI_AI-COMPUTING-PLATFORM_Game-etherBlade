@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>AetherBlade — 3D Fantasy Platformer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body data-theme="forest">
   <div class="ambient-backdrop" aria-hidden="true">
@@ -135,7 +135,7 @@
           <button class="touch-btn" data-key="ArrowRight" type="button" aria-label="Right">▶</button>
           <button class="touch-btn small" data-key="ArrowDown" type="button" aria-label="Down">▼</button>
         </div>
-        <div class="touch-group">
+        <div class="touch-group touch-actions">
           <button class="touch-btn action" data-key="KeyQ" type="button" aria-label="Switch Spell">🔄</button>
           <button class="touch-btn action" data-key="KeyL" type="button" aria-label="Defend">🛡</button>
           <button class="touch-btn action" data-key="KeyK" type="button" aria-label="Sword">⚔</button>
@@ -143,6 +143,8 @@
           <button class="touch-btn jump" data-key="Space" type="button" aria-label="Jump">▲</button>
         </div>
       </div>
+
+      <p class="mobile-rotate-tip">Putar layar horizontal (landscape) untuk tampilan game penuh</p>
 
       <!-- Hero / Champion Select Screen -->
       <div class="overlay" id="hero-select">
@@ -200,6 +202,6 @@
   </footer>
   </div>
 
-  <script type="module" src="./js/main.js?v=19"></script>
+  <script type="module" src="./js/main.js?v=20"></script>
 </body>
 </html>

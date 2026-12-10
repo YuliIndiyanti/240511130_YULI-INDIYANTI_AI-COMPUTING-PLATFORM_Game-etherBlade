@@ -5,9 +5,10 @@ const VIEW_W = 1920;
 const VIEW_H = 1080;
 
 export function drawScrollingBackground(ctx, bg, level, cameraX) {
+  const viewW = ctx.canvas?.width || VIEW_W;
   if (!bg) {
     ctx.fillStyle = '#0f172a';
-    ctx.fillRect(cameraX, 0, VIEW_W, VIEW_H);
+    ctx.fillRect(cameraX, 0, viewW, VIEW_H);
     return;
   }
 
@@ -21,7 +22,7 @@ export function drawScrollingBackground(ctx, bg, level, cameraX) {
   const tileCount = Math.max(1, Math.ceil(level.width / VIEW_W));
   for (let i = 0; i < tileCount; i++) {
     const tx = i * VIEW_W;
-    if (tx + VIEW_W < cameraX - 40 || tx > cameraX + VIEW_W + 40) continue;
+    if (tx + VIEW_W < cameraX - 40 || tx > cameraX + viewW + 40) continue;
     if (i % 2 === 1) {
       ctx.save();
       ctx.translate(tx + VIEW_W, 0);
