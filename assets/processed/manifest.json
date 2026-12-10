@@ -1,0 +1,115 @@
+{
+  "canvas": {
+    "w": 640,
+    "h": 420,
+    "feetY": 400,
+    "bodyH": 300
+  },
+  "hero": {
+    "idle": 4,
+    "walk": 8,
+    "run": 8,
+    "jump": 3,
+    "fall": 3,
+    "climb": 8,
+    "sword": 4,
+    "defend": 4,
+    "cast": 4,
+    "throw": 4,
+    "ice": 4,
+    "hurt": 2,
+    "die": 4
+  },
+  "heroes": {
+    "nyx": {
+      "base": "hero",
+      "anims": {
+        "idle": 4,
+        "walk": 8,
+        "run": 8,
+        "jump": 3,
+        "fall": 3,
+        "climb": 8,
+        "sword": 4,
+        "defend": 4,
+        "cast": 4,
+        "throw": 4,
+        "ice": 4,
+        "hurt": 2,
+        "die": 4
+      }
+    },
+    "lyra": {
+      "base": "heroes/lyra",
+      "anims": {
+        "walk": 8,
+        "run": 8,
+        "sword": 4,
+        "cast": 4,
+        "ice": 4,
+        "throw": 4,
+        "jump": 3,
+        "fall": 3,
+        "climb": 8,
+        "idle": 4,
+        "defend": 4,
+        "hurt": 2,
+        "die": 4
+      }
+    },
+    "kael": {
+      "base": "heroes/kael",
+      "anims": {
+        "walk": 8,
+        "run": 8,
+        "sword": 4,
+        "cast": 4,
+        "ice": 4,
+        "throw": 4,
+        "jump": 3,
+        "fall": 3,
+        "climb": 8,
+        "defend": 4,
+        "die": 4,
+        "idle": 4,
+        "hurt": 2
+      }
+    }
+  },
+  "orc": {
+    "idle": 4,
+    "walk": 8,
+    "run": 8,
+    "attack": 4,
+    "hurt": 2,
+    "die": 4
+  },
+  "gifs": {
+    "hero_walk": "gifs/hero_walk.gif",
+    "hero_run": "gifs/hero_run.gif",
+    "hero_climb": "gifs/hero_climb.gif",
+    "enemy_walk": "gifs/enemy_walk.gif",
+    "enemy_run": "gifs/enemy_run.gif",
+    "lyra_walk": "gifs/lyra_walk.gif",
+    "lyra_run": "gifs/lyra_run.gif",
+    "lyra_climb": "gifs/lyra_climb.gif",
+    "kael_walk": "gifs/kael_walk.gif",
+    "kael_run": "gifs/kael_run.gif",
+    "kael_climb": "gifs/kael_climb.gif"
+  },
+  "projectiles": {
+    "arcane": "projectiles/arcane.png",
+    "ice": "projectiles/ice.png",
+    "dagger": "projectiles/dagger.png"
+  },
+  "potions": {
+    "health": "potions/health.png"
+  },
+  "backgrounds": {
+    "forest": "backgrounds/forest.jpg",
+    "cave": "backgrounds/cave.jpg",
+    "dungeon": "backgrounds/dungeon.jpg",
+    "sakura": "backgrounds/sakura.jpg",
+    "sky": "backgrounds/sky.jpg"
+  }
+}

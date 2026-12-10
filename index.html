@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AetherBlade — 3D Fantasy Platformer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body data-theme="forest">
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-a"></div>
+    <div class="ambient-orb orb-b"></div>
+    <div class="ambient-stars"></div>
+  </div>
+
+  <div class="page-frame">
+    <!-- Sleek Obsidian & Gold Header Bar -->
+    <header class="site-header">
+      <div class="brand-lockup">
+        <span class="brand-emblem" aria-hidden="true">◆</span>
+        <span class="brand-title">AETHERBLADE</span>
+        <span class="brand-tag">3D FANTASY</span>
+      </div>
+
+      <nav class="arena-nav" id="arena-nav" aria-label="Select Arena"></nav>
+
+      <div class="header-actions">
+        <button id="header-heroes-btn" class="header-btn" type="button" title="Switch Champion">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0-4.2-4.2A4.2 4.2 0 0 0 12 12zm0 2.2c-4.2 0-7.5 2.1-7.5 4.8v1.2h15V19c0-2.7-3.3-4.8-7.5-4.8z" fill="currentColor"/></svg>
+          <span>Heroes</span>
+        </button>
+        <button id="fullscreen-btn" class="header-btn icon-only" type="button" aria-label="Toggle Fullscreen" title="Toggle Fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4zm14-3h-3V4h5v5h-2V6zM6 18h3v2H4v-5h2v3zm12-3h2v5h-5v-2h3v-3z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="game-shell">
+    <div class="game-container" id="game-container" data-theme="forest">
+      <canvas id="game" width="1920" height="1080" tabindex="0"></canvas>
+
+      <!-- Subtle Cinematic Vignette & Low-HP Danger Pulse -->
+      <div class="cinema-vignette"></div>
+      <div class="danger-vignette" id="danger-vignette"></div>
+
+      <!-- Top HUD -->
+      <div class="hud">
+        <div class="hud-left">
+          <div class="hud-item health-pill" id="health-box" title="Health">
+            <span id="health" class="health-hearts" aria-label="Health"></span>
+          </div>
+          <div class="hud-item score-pill" title="Score">
+            <svg class="hud-svg star-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.2l2.6 6.4 6.9.6-5.2 4.5 1.6 6.8L12 16.9 6.1 20.5l1.6-6.8-5.2-4.5 6.9-.6z" fill="currentColor"/>
+            </svg>
+            <span id="score">0</span>
+          </div>
+          <div class="hud-item coin-display" title="Coins">
+            <span class="coin-icon">$</span>
+            <span id="coins">0/0</span>
+          </div>
+          <div class="hud-item kills-pill" title="Enemies Defeated">
+            <svg class="hud-svg skull-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3C7.6 3 4 6.3 4 10.4c0 2.5 1.3 4.7 3.3 6v2.1c0 .8.7 1.5 1.5 1.5h6.4c.8 0 1.5-.7 1.5-1.5v-2.1c2-1.3 3.3-3.5 3.3-6C20 6.3 16.4 3 12 3zm-3 9.2a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2zm6 0a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2zm-4 5.3v-1.8h2v1.8h-2z" fill="currentColor"/>
+            </svg>
+            <span id="kills">0/0</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-item spell-badge" id="spell-badge" title="Active Spell (Press Q or click to switch)">
+            <img id="spell-icon" class="spell-icon" src="assets/processed/projectiles/arcane.png?v=4" alt="">
+            <span id="spell-name">Arcane Orb</span>
+            <kbd>Q</kbd>
+          </div>
+          <button id="level-badge" class="hud-item level-badge" type="button" title="View All 5 Realms">
+            <span id="level-badge-text">Lv 1 · Forest</span>
+            <svg class="level-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5H7z" fill="currentColor"/></svg>
+          </button>
+          <button id="touch-toggle-btn" class="hud-item hud-button" type="button" aria-label="Toggle On-Screen Controls" title="Toggle Touch Controls">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7h11A4.5 4.5 0 0 1 22 11.5v2a3.5 3.5 0 0 1-6.2 2.2l-1.3-1.5h-5l-1.3 1.5A3.5 3.5 0 0 1 2 13.5v-2A4.5 4.5 0 0 1 6.5 7zm1.2 2.8v1.7H6v1.5h1.7v1.7h1.5V13h1.7v-1.5H9.2V9.8H7.7zm8.3.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm2.3 2.1a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z" fill="currentColor"/></svg>
+          </button>
+          <button id="music-btn" class="hud-item hud-button" type="button" aria-label="Toggle Music" title="Toggle Music (B)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6A3.5 3.5 0 1 0 14 17V8h5V3h-7z" fill="currentColor"/></svg>
+          </button>
+          <button id="mute-btn" class="hud-item hud-button" type="button" aria-label="Toggle Sound" title="Mute / Unmute All (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4.2V5.3L8 9.5H4zm11.8 2.5a4.5 4.5 0 0 0-2.1-3.8v7.6a4.5 4.5 0 0 0 2.1-3.8zm2.4 0a7.2 7.2 0 0 0-4.5-6.6v2.1a5.2 5.2 0 0 1 0 9v2.1a7.2 7.2 0 0 0 4.5-6.6z" fill="currentColor"/></svg>
+          </button>
+          <button id="pause-btn" class="hud-item hud-button" type="button" aria-label="Pause Game" title="Pause (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h3.8v14H6.5V5zm7.2 0h3.8v14h-3.8V5z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Combo Counter Badge -->
+      <div class="combo-hud hidden" id="combo-hud">
+        <span class="combo-count" id="combo-count">2x</span>
+        <span class="combo-label">COMBO</span>
+      </div>
+
+      <!-- Ornate Boss HP Bar -->
+      <div class="boss-hud hidden" id="boss-hud">
+        <div class="boss-label">
+          <span class="boss-title"><span class="boss-emblem">☠</span> <span id="boss-name">SHADOW VANGUARD</span></span>
+          <span id="boss-hp-text">10 / 10</span>
+        </div>
+        <div class="boss-bar-track">
+          <div class="boss-bar-lag" id="boss-bar-lag"></div>
+          <div class="boss-bar-fill" id="boss-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Progression Lock Toast -->
+      <div class="lock-toast hidden" id="lock-toast" role="status" aria-live="polite"></div>
+
+      <!-- Bottom Controls Hint -->
+      <div class="controls" id="controls-hint">
+        <span><kbd>A</kbd>/<kbd>D</kbd> Move</span>
+        <span><kbd>Shift</kbd> Walk</span>
+        <span><kbd>Space</kbd>/<kbd>W</kbd> Jump / Climb</span>
+        <span><kbd>K</kbd>/<kbd>Z</kbd>/Click Sword</span>
+        <span><kbd>F</kbd>/<kbd>J</kbd>/<kbd>X</kbd>/R-Click Spell</span>
+        <span><kbd>Q</kbd> Switch Spell</span>
+        <span><kbd>L</kbd> Defend</span>
+        <span><kbd>P</kbd> Pause</span>
+      </div>
+
+      <!-- Touch Controls (Mobile / Tablet) -->
+      <div class="touch-controls" id="touch-controls">
+        <div class="touch-group">
+          <button class="touch-btn" data-key="ArrowLeft" type="button" aria-label="Left">◀</button>
+          <button class="touch-btn" data-key="ArrowRight" type="button" aria-label="Right">▶</button>
+          <button class="touch-btn small" data-key="ArrowDown" type="button" aria-label="Down">▼</button>
+        </div>
+        <div class="touch-group">
+          <button class="touch-btn action" data-key="KeyQ" type="button" aria-label="Switch Spell">🔄</button>
+          <button class="touch-btn action" data-key="KeyL" type="button" aria-label="Defend">🛡</button>
+          <button class="touch-btn action" data-key="KeyK" type="button" aria-label="Sword">⚔</button>
+          <button class="touch-btn action" data-key="KeyF" type="button" aria-label="Cast Spell">✨</button>
+          <button class="touch-btn jump" data-key="Space" type="button" aria-label="Jump">▲</button>
+        </div>
+      </div>
+
+      <!-- Hero / Champion Select Screen -->
+      <div class="overlay" id="hero-select">
+        <div class="menu hero-menu">
+          <div class="menu-eyebrow">AETHERBLADE · 3D FANTASY</div>
+          <h1>CHOOSE YOUR HERO</h1>
+          <div class="modal-divider"><span>◆</span></div>
+          <p class="hero-subtitle">Select your 3D champion &amp; signature elemental power. Switch all 3 spells anytime with <kbd>Q</kbd>.</p>
+          <div class="hero-grid" id="hero-grid"></div>
+          <p class="hero-hint">Click a hero or press <kbd>←</kbd> / <kbd>→</kbd>, then press <kbd>Enter</kbd></p>
+          <button id="hero-play" class="start-button" type="button">ENTER ARENA</button>
+        </div>
+      </div>
+
+      <!-- Start / Pause / Level Clear / Victory / Game Over Overlay -->
+      <div class="overlay hidden" id="overlay" data-mode="ready">
+        <div class="menu state-menu">
+          <div class="modal-crest" id="overlay-crest" aria-hidden="true"></div>
+          <div class="menu-eyebrow" id="overlay-eyebrow">LEVEL 1</div>
+          <h1 id="overlay-title">DARK FANTASY FOREST</h1>
+          <div class="modal-divider"><span>◆</span></div>
+          <p id="overlay-text">Collect all coins, battle the Shadow Knights, and unlock the Exit Gate!</p>
+          <div class="overlay-stats hidden" id="overlay-stats"></div>
+          <div class="overlay-actions">
+            <button id="resume" class="start-button hidden" type="button">RESUME</button>
+            <button id="start" class="start-button" type="button">START GAME</button>
+            <button id="next-level" class="start-button hidden" type="button">NEXT LEVEL</button>
+          </div>
+          <button id="change-hero" class="start-button secondary" type="button">CHANGE HERO</button>
+        </div>
+      </div>
+
+      <!-- Realm Campaign / Level Progression Modal -->
+      <div class="overlay hidden" id="level-modal">
+        <div class="menu realms-menu">
+          <div class="menu-eyebrow">AETHERBLADE · CAMPAIGN</div>
+          <h1>REALM PROGRESSION</h1>
+          <div class="modal-divider"><span>◆</span></div>
+          <p class="realms-subtitle" id="realms-subtitle">Start from Level 1 and conquer each arena to unlock the next realm.</p>
+          <div class="realms-grid" id="realms-grid"></div>
+          <p class="realms-feedback hidden" id="realms-feedback"></p>
+          <button id="realms-close" class="start-button secondary" type="button">CLOSE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Dark-Fantasy Footer Bar -->
+  <footer class="site-footer">
+    <span class="footer-item"><strong id="footer-hero-name">Select Your Champion</strong></span>
+    <span class="footer-sep" aria-hidden="true">◆</span>
+    <span class="footer-item" id="footer-best-score">Best: 0</span>
+    <span class="footer-sep" aria-hidden="true">◆</span>
+    <span class="footer-item muted" id="footer-edition">3 Champions · Realms</span>
+  </footer>
+  </div>
+
+  <script type="module" src="./js/main.js?v=19"></script>
+</body>
+</html>
